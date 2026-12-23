@@ -1,0 +1,14 @@
+{
+  "name": "nami-tools",
+  "description": "Small tools for running everyday office work with Claude Code",
+  "owner": {
+    "name": "Nami"
+  },
+  "plugins": [
+    {
+      "name": "deadline-lines",
+      "source": "./plugins/deadline-lines",
+      "description": "Keep deadlines as one line each in a Markdown to-do file, and let a script count the days"
+    }
+  ]
+}

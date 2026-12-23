@@ -1,0 +1,14 @@
+{
+  "name": "deadline-lines",
+  "displayName": "Deadline Lines",
+  "version": "1.0.0",
+  "description": "Keep deadlines as one line each in a Markdown to-do file. A script counts the days, so Claude never guesses dates. 期限をMarkdownに1行で書き、日数の計算はスクリプトに任せます。",
+  "author": {
+    "name": "Nami",
+    "url": "https://github.com/nami-unveil"
+  },
+  "homepage": "https://github.com/nami-unveil/deadline-lines",
+  "repository": "https://github.com/nami-unveil/deadline-lines",
+  "license": "MIT",
+  "keywords": ["deadlines", "todo", "markdown", "productivity", "japanese"]
+}

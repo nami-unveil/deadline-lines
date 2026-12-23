@@ -13,6 +13,16 @@ $ python3 deadline_check.py
 ※ 祝日は判定していない。カレンダーの予定を優先する。
 ```
 
+## Claude Code にプラグインとして入れる
+
+Claude Code 2.1.275 以降なら、次の1行で入ります。設定ファイルを書かなくても「期限は？」「おはよう」で期限が出ます。
+
+```
+/plugin install deadline-lines --marketplace nami-unveil/deadline-lines
+```
+
+プラグインの中身は [`plugins/deadline-lines`](plugins/deadline-lines) にあります。Codex で使う場合や、スクリプトだけを使う場合は、下の「使い方」に進んでください。
+
 ## なぜスクリプトにするのか
 
 AI に「今日は何曜日で、どの期限が近いか」を任せると、頭の中で日付を数えて、もっともらしく1日ずらします。私が秘書をしている会社でも、朝の確認で期限を1日ずれた日で伝えたことがありました。
