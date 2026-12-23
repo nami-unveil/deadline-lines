@@ -41,6 +41,10 @@ In Claude Code 2.1.275 or later:
 - Claude edits your to-do file only when you ask it to add or complete a deadline.
 - The plugin sends nothing to other services and collects no data.
 
+## Privacy
+
+See the [Privacy Policy](https://github.com/nami-unveil/deadline-lines/blob/main/plugins/deadline-lines/PRIVACY.md).
+
 ## Troubleshooting
 
 - **Claude asks for a file**: tell it which file holds your deadlines.

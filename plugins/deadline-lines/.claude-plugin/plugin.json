@@ -1,7 +1,7 @@
 {
   "name": "deadline-lines",
   "displayName": "Deadline Lines",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Keep deadlines as one line each in a Markdown to-do file, and ask Claude what is due. 期限をMarkdownに1行で書いておくと、過ぎた期限と近い期限をClaudeが答えます。",
   "author": {
     "name": "Nami",
@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/nami-unveil/deadline-lines",
   "repository": "https://github.com/nami-unveil/deadline-lines",
+  "privacyPolicyUrl": "https://github.com/nami-unveil/deadline-lines/blob/main/plugins/deadline-lines/PRIVACY.md",
   "license": "MIT",
   "keywords": ["deadlines", "todo", "markdown", "productivity", "japanese"]
 }
