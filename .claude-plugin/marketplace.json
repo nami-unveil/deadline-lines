@@ -8,7 +8,7 @@
     {
       "name": "deadline-lines",
       "source": "./plugins/deadline-lines",
-      "description": "Keep deadlines as one line each in a Markdown to-do file, and let a script count the days"
+      "description": "Keep deadlines as one line each in a Markdown to-do file, and ask Claude what is due"
     }
   ]
 }

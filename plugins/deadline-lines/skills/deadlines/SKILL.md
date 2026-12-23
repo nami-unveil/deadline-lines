@@ -5,7 +5,23 @@ description: Show upcoming and overdue deadlines from the user's Markdown to-do 
 
 # Deadlines
 
-Deadlines live in a Markdown to-do file, one line each. A script counts the days. Never work out weekdays or remaining days yourself.
+Deadlines live in a Markdown to-do file, one line each:
+
+```
+- due: 2026-12-10 | lead: 3 days | Send the quote to Company A
+- 期限: 2026-12-10 ｜ リード: 3日 ｜ A社へ見積書を送る
+```
+
+`lead` is how many days ahead the line starts to appear. The default is 7.
+
+## Never count days in your head
+
+Counting weekdays and remaining days from memory produces answers that look right and are off by one. Always do both of these with a tool that runs commands or code:
+
+1. Get today's date and weekday from the system clock.
+2. Calculate the difference in days between today and each due date.
+
+If you have no tool that can do this, say so and list the due dates without weekdays or remaining days.
 
 ## Find the to-do file
 
@@ -15,32 +31,23 @@ If the user only greeted you and there is no to-do file, just greet them back. D
 
 ## Show what is due
 
-Run the script with the path of the to-do file:
+Read the whole file and collect every deadline line, except:
 
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/deadline_check.py" backlog.md
-```
+- lines struck through with `~~ ~~`
+- lines inside code blocks
+- lines under a level-2 heading that starts with `Done`, `Completed`, or `完了`
 
-Add `--lang ja` when the user writes in Japanese. You can pass several files. On Windows, use `py -3` if `python3` is not available.
+Then report, in the user's language, earliest due date first:
 
-- Report every deadline in the output, with the remaining days exactly as printed.
-- If the output says a file was not found or a date could not be read, tell the user. Do not report it as "nothing due".
+- overdue deadlines, with the number of days overdue
+- deadlines due today
+- deadlines whose remaining days are equal to or less than their `lead`, with the number of days left
+
+Before you answer, check that every remaining deadline line in the file was either reported or is still outside its lead time. If a date does not exist, such as 2026-02-30, tell the user. If the file could not be read, say that. Never report it as "nothing due". Public holidays are not considered.
 
 ## Add a deadline
 
-When a task with a due date comes up, propose one line and add it once the user agrees:
-
-```
-- due: 2026-12-10 | lead: 3 days | Send the quote to Company A
-```
-
-In Japanese files:
-
-```
-- 期限: 2026-12-10 ｜ リード: 3日 ｜ A社へ見積書を送る
-```
-
-`lead` is how many days ahead the line starts to appear. The default is 7. Match the style already used in the file.
+When a task with a due date comes up, propose one line and add it once the user agrees. Match the language and separators already used in the file.
 
 ## Complete a deadline
 
